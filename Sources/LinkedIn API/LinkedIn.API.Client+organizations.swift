@@ -1,5 +1,6 @@
-import IETF_RFC_9110
 import IETF_RFC_8259
+import IETF_RFC_9110
+
 extension LinkedIn.API.Client {
     /// The Pages the signed-in member administers, with an approved role, each with its name and vanity name.
     public func organizations(access: String) async throws(Error) -> [LinkedIn.API.Organization] {
