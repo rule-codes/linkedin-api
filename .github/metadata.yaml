@@ -1,0 +1,9 @@
+# .github/metadata.yaml
+description: "Post a video on a LinkedIn Page through LinkedIn's REST API over an HTTP client: consent, tokens and their refresh, the Pages a member administers, video upload in parts and posts."
+topics:
+  - compositions
+  - linkedin
+homepage: "https://rule.codes"
+readme:
+  family: L
+class: composition
