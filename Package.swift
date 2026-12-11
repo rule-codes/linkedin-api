@@ -15,37 +15,16 @@ let package = Package(
         .library(name: "LinkedIn API", targets: ["LinkedIn API"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/linkedin", branch: "main"),
-        .package(url: "https://github.com/rule-codes/http-client", branch: "main"),
-        .package(url: "https://github.com/rule-codes/http-router", branch: "main"),
-        .package(url: "https://github.com/rule-codes/byte", branch: "main"),
-        .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
-        .package(url: "https://github.com/rule-codes/ietf-rfc-8259", branch: "main"),
-        .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
+        .package(url: "https://github.com/rule-codes/linkedin", branch: "main", traits: ["HTTPClient"])
     ],
     targets: [
         .target(
             name: "LinkedIn API",
             dependencies: [
                 .product(name: "LinkedIn", package: "linkedin"),
-                .product(name: "HTTP", package: "http-router"),
-                .product(name: "HTTP Client", package: "http-client"),
-                .product(name: "Byte", package: "byte"),
-                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
-                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "LinkedIn HTTP Client", package: "linkedin"),
             ]
-        ),
-        .testTarget(
-            name: "LinkedIn API Tests",
-            dependencies: [
-                .target(name: "LinkedIn API"),
-                .product(name: "HTTP", package: "http-router"),
-                .product(name: "HTTP Client", package: "http-client"),
-                .product(name: "Byte", package: "byte"),
-                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
-            ]
-        ),
+        )
     ],
     swiftLanguageModes: [.v6]
 )
