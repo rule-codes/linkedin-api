@@ -1,7 +1,5 @@
 extension LinkedIn.API.Client {
-    /// An answer outside 2xx: its status, and LinkedIn's code and message when it gave them. An OAuth error gives
-    /// its `error` as the code and its `error_description` as the message.
-    @frozen
+    // UNFROZEN: LinkedIn's error answer has more fields, such as the service error code.
     public struct Refusal: Sendable, Hashable {
         public let status: Int
         public let code: String

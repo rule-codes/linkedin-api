@@ -1,7 +1,5 @@
 extension LinkedIn.API {
-    /// A post on LinkedIn: its URN (`urn:li:share:…` or `urn:li:ugcPost:…`), the URN of its media when it has
-    /// any, and when it was made, in milliseconds since 1970.
-    @frozen
+    // UNFROZEN: a record of LinkedIn's answer that gains fields, such as the commentary.
     public struct Post: Sendable, Hashable {
         public let id: String
         public let media: String?
@@ -16,6 +14,5 @@ extension LinkedIn.API {
 }
 
 extension LinkedIn.API.Post {
-    /// The address of the post on LinkedIn.
     public var address: String { "https://www.linkedin.com/feed/update/" + id + "/" }
 }

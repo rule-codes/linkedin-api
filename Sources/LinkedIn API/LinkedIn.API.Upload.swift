@@ -1,7 +1,5 @@
 extension LinkedIn.API {
-    /// An upload of a video that LinkedIn began: the video's URN, the token that finalizes it, and the parts to
-    /// send, each a byte range of the file with the address it goes to.
-    @frozen
+    // UNFROZEN: LinkedIn's upload answer gains fields, such as the caption and thumbnail addresses.
     public struct Upload: Sendable, Hashable {
         public let video: String
         public let token: String
